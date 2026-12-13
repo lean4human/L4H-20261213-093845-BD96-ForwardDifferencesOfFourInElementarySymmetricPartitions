@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n\\geq 0$ and $k\\geq 2$, the following equality is conjectured.\n$$\n\\Delta^{k-1}m_4\\bigl(\\operatorname{Im}\\mathcal P_k[n,n+1]\\bigr)\n= m_2\\bigl(\\mathcal P(n)\\bigr) + m_4\\bigl(\\mathcal P[n,n+1]\\bigr).\n$$\nThe forward difference on the left acts on the sequence indexed by the lower endpoint $n$, with $k$ fixed.",
+      "id": "equality-and-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k →\n    Ballantine18.forwardDifference (k - 1)\n        (Ballantine18.intervalMultiplicity 4 (Ballantine18.image k)) n =\n      Ballantine18.multiplicity 2 (Ballantine18.partitions n) +\n        Ballantine18.intervalMultiplicity 4 Ballantine18.partitions n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal P(t)$ be the set of weakly decreasing lists of positive integers with sum $t$, including the empty partition for $t=0$.",
+      "id": "ordinary-partitions",
+      "lean_fragment": "def Ballantine18.partitionLists : ℕ → ℕ → ℕ → Finset (List ℕ)\n  | 0, weight, _ => if weight = 0 then {[]} else ∅\n  | fuel + 1, weight, bound =>\n      if weight = 0 then {[]}\n      else\n        (Finset.Icc 1 (min weight bound)).biUnion fun part =>\n          (Ballantine18.partitionLists fuel (weight - part) part).image (List.cons part)\n\n/-- All partitions of a fixed weight. Every positive part uses at least one unit of weight. -/\ndef Ballantine18.partitions (weight : ℕ) : Finset (Multiset ℕ) :=\n  (Ballantine18.partitionLists weight weight weight).image\n    (fun parts => (parts : Multiset ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lambda\\in\\mathcal P_k(t)$, the elementary symmetric partition $\\operatorname{pre}_k(\\lambda)$ has one part for the product of each choice of $k$ distinct positions in $\\lambda$. Equal products appear with their multiplicities.",
+      "id": "position-products",
+      "lean_fragment": "def Ballantine18.products : List ℕ → ℕ → Multiset ℕ\n  | _, 0 => {1}\n  | [], _ + 1 => 0\n  | part :: rest, k + 1 =>\n      (Ballantine18.products rest k).map (fun product => part * product) +\n        Ballantine18.products rest (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal P_k(t)$ consist of the partitions in $\\mathcal P(t)$ with at least $k$ parts.",
+      "id": "fixed-weight-image",
+      "lean_fragment": "def Ballantine18.image (k weight : ℕ) : Finset (Multiset ℕ) :=\n  ((Ballantine18.partitionLists weight weight weight).filter\n    (fun parts => k ≤ parts.length)).image (fun parts => Ballantine18.products parts k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\operatorname{Im}\\mathcal P_k(t)=\\{\\operatorname{pre}_k(\\lambda):\\lambda\\in\\mathcal P_k(t)\\}$ counts each distinct image partition once at weight $t$.",
+      "id": "image-set-equality",
+      "lean_fragment": "def Ballantine18.image (k weight : ℕ) : Finset (Multiset ℕ) :=\n  ((Ballantine18.partitionLists weight weight weight).filter\n    (fun parts => k ≤ parts.length)).image (fun parts => Ballantine18.products parts k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a partition $\\mu$, $m_i(\\mu)$ counts parts of size $i$. For a finite family $S$, let $m_i(S)=\\sum_{\\mu\\in S}m_i(\\mu)$, with the weight labels respected in the disjoint unions.",
+      "id": "multiplicity",
+      "lean_fragment": "def Ballantine18.multiplicity (part : ℕ) (family : Finset (Multiset ℕ)) : ℤ :=\n  Int.ofNat (family.sum fun parts => parts.count part)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval families $\\mathcal P[n,n+1]$ and $\\operatorname{Im}\\mathcal P_k[n,n+1]$ are the disjoint unions of the respective families at weights $n$ and $n+1$.",
+      "id": "disjoint-interval",
+      "lean_fragment": "def Ballantine18.intervalMultiplicity (part : ℕ)\n    (family : ℕ → Finset (Multiset ℕ)) (n : ℕ) : ℤ :=\n  Ballantine18.multiplicity part (family n) + Ballantine18.multiplicity part (family (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a sequence $f$, $(\\Delta f)(t)=f(t+1)-f(t)$, and $\\Delta^{k-1}$ is the iteration of this operator.",
+      "id": "signed-forward-difference",
+      "lean_fragment": "def Ballantine18.forwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, sequence, n => sequence n\n  | order + 1, sequence, n =>\n      Ballantine18.forwardDifference order sequence (n + 1) -\n        Ballantine18.forwardDifference order sequence n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca90c2cd20241fcbf544f2afffd22d35d43c88d7",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the first identity of Conjecture Eighteen. It compares that iterated difference with the count of parts of size two at the lower weight plus the count of parts of size four over both consecutive ordinary partition weights.",
+      "credit": "Cristina Ballantine, George Beck, Mircea Merca, and Bruce E. Sagan state the identity in the fifth section of Elementary symmetric partitions. They also prove related results for binary and other restricted partition families.",
+      "motivation": "The authors ask whether taking successive forward differences in the lower endpoint removes the dependence on the elementary symmetric degree from the count of parts of size four across two consecutive input weights.",
+      "statement": "For every $n\\geq 0$ and $k\\geq 2$, the following equality is conjectured.\n$$\n\\Delta^{k-1}m_4\\bigl(\\operatorname{Im}\\mathcal P_k[n,n+1]\\bigr)\n= m_2\\bigl(\\mathcal P(n)\\bigr) + m_4\\bigl(\\mathcal P[n,n+1]\\bigr).\n$$\nThe forward difference on the left acts on the sequence indexed by the lower endpoint $n$, with $k$ fixed.",
+      "title": "Forward differences of the multiplicity of four in elementary symmetric partitions"
+    },
+    "zh": {
+      "contribution": "本目标形式化猜想十八的第一式。它把上述迭代差分与两项普通分拆计数之和比较，一项统计下端重量层中大小为二的部件，另一项合计两个连续重量层中大小为四的部件。",
+      "credit": "克里斯蒂娜·巴兰坦、乔治·贝克、米尔恰·梅尔恰和布鲁斯·萨根在《初等对称分拆》第五节提出该等式。论文还证明了二进制分拆和其他受限分拆族的相关结果。",
+      "motivation": "作者询问，把两个连续输入重量层的初等对称像中大小为四的部件合计后，沿区间下端点反复取前向差分，所得数值是否与初等对称多项式的次数无关。",
+      "statement": "对任意 $n\\geq 0$ 和 $k\\geq 2$，猜想下式成立。\n$$\n\\Delta^{k-1}m_4\\bigl(\\operatorname{Im}\\mathcal P_k[n,n+1]\\bigr)\n= m_2\\bigl(\\mathcal P(n)\\bigr) + m_4\\bigl(\\mathcal P[n,n+1]\\bigr).\n$$\n左端的前向差分作用于以下端点 $n$ 为指标的数列，其中 $k$ 保持固定。",
+      "title": "初等对称分拆中部件四重数的前向差分"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093845-BD96-ForwardDifferencesOfFourInElementarySymmetricPartitions",
+  "review_scope": {
+    "boundary_cases": "Weight zero has exactly the empty ordinary partition. Every image layer below the degree is empty. At lower endpoint zero the full difference uses only weights through the degree, where the sole eligible input consists of ones. Both sides therefore vanish for every admitted degree.",
+    "correspondence": {
+      "conclusion": "The signed forward difference of order one less than the degree of the interval count of fours equals the ordinary count of twos at the lower endpoint plus the count of fours over the interval.",
+      "correspondence": "The Lean functions enumerate ordinary partitions and their images, aggregate the two tagged layers, then apply signed forward differences in the endpoint while holding the degree fixed.",
+      "definitions": "Ordinary partitions use positive parts, symmetric products retain position multiplicities, images are sets at fixed input weight, and the interval is the disjoint union of two input weight layers.",
+      "hypotheses": "The paper requires every nonnegative lower endpoint and every degree at least two. The target uses natural numbers for both variables and states the degree lower bound explicitly.",
+      "reviewer": "site-review-d5m73XR_-wziqyvBJv-9jEiKet_Oy0OxyLpk2qTOMhM",
+      "scope": "This target covers the first displayed row of Conjecture Eighteen for its entire stated domain. The five subsequent rows state other equalities under their own stated conditions.",
+      "source_statement": "The first displayed identity in Section Five, Conjecture Eighteen of the fixed arXiv version, compares a forward difference of image multiplicities with an expression in ordinary partitions."
+    },
+    "dependencies": "The target imports Mathlib and defines the enumeration, product, image, multiplicity, interval sum and difference directly. Neither the source injectivity conjecture nor a restricted-family theorem is an input to the target.",
+    "domains": "Both outer variables and all input weights are natural numbers. Each partition is represented by a finite multiset of positive natural parts, and each multiplicity total and difference is integer-valued.",
+    "nonvacuity": "Degree two and lower endpoint zero meet the hypotheses. The domain also includes lower endpoint two, where the partition consisting of one part of size two makes the right-hand side positive.",
+    "preparer": "site-publication-ca90c2cd20241fcbf544f2afffd22d35d43c88d7",
+    "reviewer": "site-review-d5m73XR_-wziqyvBJv-9jEiKet_Oy0OxyLpk2qTOMhM",
+    "source_sha256": "044328a024089245a0d889b10f112784cc6f56eca152c3b9b39278cab17ec1cc",
+    "target_digest": "6ee812782625284b7b8aecfc098f8fed05b07359e9bd99fe4ad6b726492d20fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca",
+      "Bruce E. Sagan"
+    ],
+    "locator": "Section Five, Conjecture Eighteen, first displayed equality, on the multiplicity of four across two consecutive weights.",
+    "path": "README.md",
+    "prior_credit": "Ballantine, Beck, Merca, and Sagan state the equality in Elementary symmetric partitions. The article proves related results for restricted classes of partitions.",
+    "revision": "ca90c2cd20241fcbf544f2afffd22d35d43c88d7",
+    "sha256": "044328a024089245a0d889b10f112784cc6f56eca152c3b9b39278cab17ec1cc"
+  },
+  "source_digest": "044328a024089245a0d889b10f112784cc6f56eca152c3b9b39278cab17ec1cc",
+  "sources": {
+    "README.md": {
+      "sha256": "044328a024089245a0d889b10f112784cc6f56eca152c3b9b39278cab17ec1cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Weakly decreasing lists of at most the given number of parts,\nwith the given weight and every part positive and at most the given bound. -/\ndef Ballantine18.partitionLists : ℕ → ℕ → ℕ → Finset (List ℕ)\n  | 0, weight, _ => if weight = 0 then {[]} else ∅\n  | fuel + 1, weight, bound =>\n      if weight = 0 then {[]}\n      else\n        (Finset.Icc 1 (min weight bound)).biUnion fun part =>\n          (Ballantine18.partitionLists fuel (weight - part) part).image (List.cons part)\n\n/-- All partitions of a fixed weight. Every positive part uses at least one unit of weight. -/\ndef Ballantine18.partitions (weight : ℕ) : Finset (Multiset ℕ) :=\n  (Ballantine18.partitionLists weight weight weight).image\n    (fun parts => (parts : Multiset ℕ))\n\n/-- Products of selections of distinct positions, retaining repeated products. -/\ndef Ballantine18.products : List ℕ → ℕ → Multiset ℕ\n  | _, 0 => {1}\n  | [], _ + 1 => 0\n  | part :: rest, k + 1 =>\n      (Ballantine18.products rest k).map (fun product => part * product) +\n        Ballantine18.products rest (k + 1)\n\n/-- The elementary symmetric image is a set at each fixed input weight. -/\ndef Ballantine18.image (k weight : ℕ) : Finset (Multiset ℕ) :=\n  ((Ballantine18.partitionLists weight weight weight).filter\n    (fun parts => k ≤ parts.length)).image (fun parts => Ballantine18.products parts k)\n\ndef Ballantine18.multiplicity (part : ℕ) (family : Finset (Multiset ℕ)) : ℤ :=\n  Int.ofNat (family.sum fun parts => parts.count part)\n\n/-- Sum over the disjoint union of the families at two consecutive input weights. -/\ndef Ballantine18.intervalMultiplicity (part : ℕ)\n    (family : ℕ → Finset (Multiset ℕ)) (n : ℕ) : ℤ :=\n  Ballantine18.multiplicity part (family n) + Ballantine18.multiplicity part (family (n + 1))\n\ndef Ballantine18.forwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, sequence, n => sequence n\n  | order + 1, sequence, n =>\n      Ballantine18.forwardDifference order sequence (n + 1) -\n        Ballantine18.forwardDifference order sequence n\n\n/-- The first equality of Conjecture 18 in Elementary symmetric partitions, arXiv v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k →\n    Ballantine18.forwardDifference (k - 1)\n        (Ballantine18.intervalMultiplicity 4 (Ballantine18.image k)) n =\n      Ballantine18.multiplicity 2 (Ballantine18.partitions n) +\n        Ballantine18.intervalMultiplicity 4 Ballantine18.partitions n\n",
+    "state": "preparing",
+    "target_digest": "6ee812782625284b7b8aecfc098f8fed05b07359e9bd99fe4ad6b726492d20fe"
+  },
+  "target_id": "proposition"
+}

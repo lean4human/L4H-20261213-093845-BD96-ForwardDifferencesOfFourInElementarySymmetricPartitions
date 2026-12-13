@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At lower endpoint zero all input weights used by the difference are at most the degree. No eligible input contributes a product of four, and the ordinary counts vanish.",
+      "clause": "equality-and-domain",
+      "conclusion": "The target equates the signed difference of degree minus one with the single-weight count of twos plus the two-weight count of fours.",
+      "definitions": "The left side uses a two-layer image count of fours at fixed degree. The ordinary partition counts on the right have no degree parameter.",
+      "dependencies": "The equality uses the local enumeration, image, count, interval and difference definitions as fixed by the source sections.",
+      "hypotheses": "The natural number type supplies the lower endpoint bound. The premise explicitly admits degree two and every larger degree.",
+      "nonvacuity": "Lower endpoint two and degree two are admitted. The ordinary partition containing a single two already contributes to the right side.",
+      "quantifiers": "The common lead-in quantifies over every integer lower endpoint at least zero and every integer degree at least two.",
+      "scope_and_credit": "This is the first separately displayed equality of Conjecture Eighteen, stated by Ballantine, Beck, Merca, and Sagan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero the recursion returns exactly the empty list and hence the empty partition. Exhausted fuel at positive residual weight yields no partition.",
+      "clause": "ordinary-partitions",
+      "conclusion": "Taking the multiset image yields a finite set of ordinary partitions. Each partition has one weakly decreasing list for its part multiset.",
+      "definitions": "The part range starts at one and is bounded by the lesser of the residual weight and the previous part. Recursion enumerates weakly decreasing lists of the specified sum.",
+      "dependencies": "The enumerator uses finite natural ranges and casts sorted lists to multisets so the ordinary counts can use part multiplicities.",
+      "hypotheses": "The positive part bound prevents overshooting the residual weight and justifies taking the initial recursion fuel to equal the full input weight.",
+      "nonvacuity": "For positive weight the single part equal to that weight is among the generated lists.",
+      "quantifiers": "The construction enumerates partitions at every natural weight used by the statement and by its difference.",
+      "scope_and_credit": "The definition matches Section One of Ballantine, Beck, Merca, and Sagan, including their explicit empty-partition convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero yields the single empty product, one. Positive degree on an empty list gives no products, and the image filters out all short inputs.",
+      "clause": "position-products",
+      "conclusion": "Multiset addition preserves the multiplicities of equal products across all selections. The resulting multiset represents the image partition.",
+      "definitions": "The recursion splits positional selections by whether they contain the first position and combines the two multisets of products.",
+      "dependencies": "The recursion uses the head product and the tail products with multiset addition. No sorting of products is needed for partition equality.",
+      "hypotheses": "Every selected position occurs at most once in the square-free elementary symmetric monomial. Equal input values can occupy different positions.",
+      "nonvacuity": "The paper example with parts three, two, one, one at degree two yields six, three, three, two, two, one under this recursion.",
+      "quantifiers": "The product construction is defined for a list and a degree. Its use in the image is restricted to lists of length at least the degree.",
+      "scope_and_credit": "Section One defines the elementary symmetric partition via the summands of the elementary symmetric polynomial and gives the example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Below the degree bound on length there are no eligible inputs. At weight equal to the degree, the all-ones partition is the sole eligible input.",
+      "clause": "fixed-weight-image",
+      "conclusion": "Distinct eligible preimages that yield the same output within a layer contribute one copy of that image partition to the layer.",
+      "definitions": "The filter keeps exactly the partitions with at least the prescribed number of parts. The finite set image then identifies equal output multisets.",
+      "dependencies": "Finite set image supplies deduplication using multiset equality. No injectivity statement or inverse map is required.",
+      "hypotheses": "The length check is on the original partition. Membership of the image is indexed by original weight independently of the weight of the output.",
+      "nonvacuity": "At degree two, weight four and weight five both have an eligible partition with the image consisting of the single part four.",
+      "quantifiers": "The source image set is formed for each weight and degree separately, before counting multiplicities or joining weights.",
+      "scope_and_credit": "The domain and image come from Section One of the paper. The first identity uses the full partition image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The image of an empty eligible family is empty and has zero multiplicity for any part size.",
+      "clause": "image-set-equality",
+      "conclusion": "Part multiplicities inside each output survive, while every equal output partition within the same input layer is identified by the set.",
+      "definitions": "The image map takes a positional product multiset and the finite set records it once as an element.",
+      "dependencies": "The final finite set image uses the local product routine and equality of natural number multisets.",
+      "hypotheses": "All input lists have the specified summed weight and pass the minimum length condition before the map is applied.",
+      "nonvacuity": "For degree two and weight four the eligible input with two equal parts of size two yields the singleton image with part four.",
+      "quantifiers": "For each fixed input weight and each allowed degree the set contains the images of all eligible partitions.",
+      "scope_and_credit": "The image notation is the full-domain image in Section One. The paper separately denotes the restricted binary image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition and the empty finite family each give zero, providing the two zero conventions used at small weights.",
+      "clause": "multiplicity",
+      "conclusion": "Repeated occurrences of the same part inside one partition contribute individually to the sum.",
+      "definitions": "Multiset count gives the multiplicity in a single partition and the finite set sum aggregates those counts. The total is cast to an integer.",
+      "dependencies": "Multiset count preserves positional product repetitions and the integer cast enables the signed differences taken later.",
+      "hypotheses": "The positive part sizes used in the target are two and four, as specified by the first row of the conjecture.",
+      "nonvacuity": "The ordinary weight-four partition with two parts of size two contributes twice to a count of twos.",
+      "quantifiers": "The counting rule sums over every partition in the finite family and over every part occurrence of the requested size within each partition.",
+      "scope_and_credit": "Section One defines the part multiplicity and its sum over a finite set of partitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lower endpoint zero the two layers are zero and one. Their ordinary partitions contribute zero fours, and the subsequent difference uses the shifted layers.",
+      "clause": "disjoint-interval",
+      "conclusion": "An output partition present at both layers contributes once per layer. The same addition is used for ordinary partitions.",
+      "definitions": "Summing the two layer counts gives the multiplicity on the disjoint union. Each layer has its own set before this addition.",
+      "dependencies": "Interval multiplicity adds the integer sums obtained from the same family at the lower endpoint and its successor.",
+      "hypotheses": "Both endpoints are included and adjacent, so the source definition for a strictly increasing pair of endpoints applies at every lower endpoint.",
+      "nonvacuity": "For degree two the input partitions with parts two and two, and four and one, put the image consisting of a single four at weights four and five.",
+      "quantifiers": "The interval is evaluated for every natural lower endpoint and contains exactly the two specified weight layers.",
+      "scope_and_credit": "The two disjoint union definitions immediately preceding Conjecture Eighteen supply the interval semantics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section Two introduces the recurrence for a positively indexed example. Conjecture Eighteen explicitly includes zero, and the same recurrence uses only current and later indices there.",
+      "clause": "signed-forward-difference",
+      "conclusion": "The order of subtraction is next minus current, in the integers, applied to the sequence of counts on consecutive-weight image intervals.",
+      "definitions": "Order zero evaluates the sequence itself. Each successor order subtracts the previous-order value at the current index from its value at the successor.",
+      "dependencies": "The local recurrence acts on the integer-valued interval multiplicity built from the image family at the fixed degree.",
+      "hypotheses": "The explicit degree bound ensures the target takes the positive order one less than the degree. Degree stays fixed under every shift.",
+      "nonvacuity": "Degree two uses the first forward difference, taking two neighboring window counts in the stated order.",
+      "quantifiers": "The operator acts on a sequence of integer totals indexed by the natural lower endpoint for each fixed degree.",
+      "scope_and_credit": "The sign is from Section Two, and the difference order and lower endpoint domain are from the first row of Conjecture Eighteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b26e62542b30f52910605b7a698125060bfeea8cbb01bda863ba678efec40f7",
+  "repository": "lean4human/L4H-20261213-093845-BD96-ForwardDifferencesOfFourInElementarySymmetricPartitions",
+  "reviewer_operation": "site-review-d5m73XR_-wziqyvBJv-9jEiKet_Oy0OxyLpk2qTOMhM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first displayed row of Conjecture Eighteen states one equality after the common quantifiers. The audit covers its full domain, the equality, all definitions and the zero boundary using the source at sections one, two and five. The prime condition follows the last row and applies there. Conjecture Seventeen concerns regular image cardinalities and is independently stated.",
+  "source_digest": "044328a024089245a0d889b10f112784cc6f56eca152c3b9b39278cab17ec1cc",
+  "target_id": "proposition"
+}
