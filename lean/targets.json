@@ -9,5 +9,36 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093845-BD96-ForwardDifferencesOfFourInElementarySymmetricPartitions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6ee812782625284b7b8aecfc098f8fed05b07359e9bd99fe4ad6b726492d20fe",
+      "source": {
+        "revision": "ca90c2cd20241fcbf544f2afffd22d35d43c88d7",
+        "path": "README.md",
+        "sha256": "044328a024089245a0d889b10f112784cc6f56eca152c3b9b39278cab17ec1cc",
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Eighteen, first displayed equality, on the multiplicity of four across two consecutive weights.",
+        "prior_credit": "Ballantine, Beck, Merca, and Sagan state the equality in Elementary symmetric partitions. The article proves related results for restricted classes of partitions."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $n\\geq 0$ and $k\\geq 2$, the following equality is conjectured.\n$$\n\\Delta^{k-1}m_4\\bigl(\\operatorname{Im}\\mathcal P_k[n,n+1]\\bigr)\n= m_2\\bigl(\\mathcal P(n)\\bigr) + m_4\\bigl(\\mathcal P[n,n+1]\\bigr).\n$$\nThe forward difference on the left acts on the sequence indexed by the lower endpoint $n$, with $k$ fixed.",
+          "title": "Forward differences of the multiplicity of four in elementary symmetric partitions",
+          "value": "The identity would express an iterated difference of the multiplicity of four in elementary symmetric images using only multiplicities in ordinary partition sets. Its right-hand side is independent of the degree of the elementary symmetric polynomial."
+        },
+        "zh": {
+          "statement": "对任意 $n\\geq 0$ 和 $k\\geq 2$，猜想下式成立。\n$$\n\\Delta^{k-1}m_4\\bigl(\\operatorname{Im}\\mathcal P_k[n,n+1]\\bigr)\n= m_2\\bigl(\\mathcal P(n)\\bigr) + m_4\\bigl(\\mathcal P[n,n+1]\\bigr).\n$$\n左端的前向差分作用于以下端点 $n$ 为指标的数列，其中 $k$ 保持固定。",
+          "title": "初等对称分拆中部件四重数的前向差分",
+          "value": "该等式将初等对称像中部件四的重数的迭代差分表示为普通分拆集合中的重数。等式右端与初等对称多项式的次数无关。"
+        }
+      }
+    }
+  }
 }
